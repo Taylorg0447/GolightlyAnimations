@@ -4,15 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Golightly Animations</title>
-  <meta name="description" content="Official site for Golightly Animations – Lego animations, one-man orchestra music, video editing, piano lessons, juggling, and The Digital Orchestration Society.">
+  <meta name="description" content="Official site for Golightly Animations – Lego animations, music videos, sheet music, The Digital Orchestration Society, and more.">
   <style>
     :root {
       --bg: #0f0f13;
       --card: #1a1a23;
-      --accent: #ff4d4d;
-      --accent2: #4dabff;
+      --accent: #60a5fa;
+      --accent2: #3b82f6;
       --text: #f0f0f5;
       --muted: #a0a0b0;
+      --piano-blue: #1e40af;
+      --piano-light: #93c5fd;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -21,21 +23,23 @@
       color: var(--text);
       line-height: 1.6;
     }
-    a { color: var(--accent2); text-decoration: none; }
+    a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
     header {
       padding: 4rem 1.5rem 3rem;
       text-align: center;
       background: linear-gradient(180deg, #1a1a23 0%, var(--bg) 100%);
+      position: relative;
     }
     header h1 {
       font-size: clamp(2.5rem, 6vw, 4.5rem);
       font-weight: 800;
       letter-spacing: -0.03em;
-      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      background: linear-gradient(90deg, var(--piano-blue), var(--piano-light));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
+      cursor: default;
     }
     header p {
       margin-top: 1rem;
@@ -49,13 +53,13 @@
       display: inline-block;
       margin-top: 1.5rem;
       padding: 0.85rem 1.8rem;
-      background: var(--accent);
+      background: var(--accent2);
       color: white;
       border-radius: 999px;
       font-weight: 600;
-      transition: transform 0.15s, background 0.15s;
+      transition: transform 0.15s, background 0.15s, box-shadow 0.15s;
     }
-    .btn:hover { background: #ff3333; transform: translateY(-2px); text-decoration: none; }
+    .btn:hover { background: #2563eb; transform: translateY(-2px); text-decoration: none; box-shadow: 0 4px 12px rgba(59,130,246,0.4); }
     section { padding: 4rem 1.5rem; max-width: 1100px; margin: 0 auto; }
     h2 {
       font-size: 2.2rem;
@@ -73,13 +77,20 @@
       border-radius: 16px;
       padding: 1.8rem;
       border: 1px solid #2a2a38;
-      transition: transform 0.2s, border-color 0.2s;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s, background 0.2s;
+      cursor: pointer;
+      display: block;
+      color: inherit;
+      text-decoration: none;
     }
-    .card:hover {
+    .card:hover, .card:focus, .card:active {
       transform: translateY(-4px);
-      border-color: var(--accent2);
+      border-color: var(--accent);
+      box-shadow: 0 8px 25px rgba(96,165,250,0.25);
+      background: #222230;
+      text-decoration: none;
     }
-    .card h3 { font-size: 1.3rem; margin-bottom: 0.5rem; color: var(--accent2); }
+    .card h3 { font-size: 1.3rem; margin-bottom: 0.5rem; color: var(--accent); }
     .card p { color: var(--muted); }
     .contact {
       background: var(--card);
@@ -102,66 +113,82 @@
       font-size: 0.9rem;
       border-top: 1px solid #2a2a38;
     }
-    .youtube-embed {
-      position: relative;
-      padding-bottom: 56.25%;
-      height: 0;
-      overflow: hidden;
-      max-width: 800px;
-      margin: 2rem auto;
-      border-radius: 12px;
+    /* Editor styles */
+    .editor-btn {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: #374151;
+      color: white;
+      border: none;
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      z-index: 1000;
+      opacity: 0.7;
     }
-    .youtube-embed iframe {
-      position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      border: 0;
+    .editor-btn:hover { opacity: 1; }
+    .editor-active .editable {
+      outline: 1px dashed #60a5fa;
+      cursor: text;
+    }
+    .editor-active .card {
+      cursor: grab;
+    }
+    .editor-active .card:active {
+      cursor: grabbing;
+    }
+    .edit-input {
+      width: 100%;
+      background: #0f0f13;
+      color: var(--text);
+      border: 1px solid #60a5fa;
+      padding: 0.25rem;
+      font: inherit;
+      border-radius: 4px;
     }
   </style>
 </head>
 <body>
   <header>
-    <h1>Golightly Animations</h1>
-    <p>Music + Legos = Awesomeness!!<br>One-man orchestra, stop-motion, and creative projects.</p>
+    <h1 class="editable" data-edit="title">Golightly Animations</h1>
+    <p class="editable" data-edit="tagline">Music + Legos = Awesomeness!!<br>One-man orchestra, stop-motion, and creative projects.</p>
     <a href="https://www.youtube.com/channel/UCscuyzam9yCNokkKHLNJjZg" class="btn" target="_blank" rel="noopener">Watch on YouTube</a>
   </header>
 
   <section>
-    <h2>What I Do</h2>
-    <div class="services">
-      <div class="card">
-        <h3>Lego Animations</h3>
-        <p>Stop-motion and creative Lego shorts, skits, and music videos.</p>
-      </div>
-      <div class="card">
-        <h3>Video Editing</h3>
-        <p>Custom video editing services for creators and projects.</p>
-      </div>
-      <div class="card">
-        <h3>Piano Lessons</h3>
-        <p>Personalized piano instruction — from beginners to advanced.</p>
-      </div>
-      <div class="card">
-        <h3>Juggling</h3>
-        <p>Juggling performances, lessons, or collaborative projects.</p>
-      </div>
-      <div class="card">
-        <h3>One-Man Orchestra</h3>
-        <p>Multi-instrument performances and original music arrangements.</p>
-      </div>
-      <div class="card">
-        <h3>The Digital Orchestration Society</h3>
-        <p>Request access to the community and exclusive content.</p>
-      </div>
+    <h2 class="editable" data-edit="section-title">What I Do</h2>
+    <div class="services" id="services">
+      <a href="lego-animations.html" class="card" data-card="lego">
+        <h3 class="editable" data-edit="card-lego-title">Lego Animations</h3>
+        <p class="editable" data-edit="card-lego-desc">Stop-motion and creative Lego shorts, skits, and music videos.</p>
+      </a>
+      <a href="music-videos.html" class="card" data-card="music">
+        <h3 class="editable" data-edit="card-music-title">Music Videos</h3>
+        <p class="editable" data-edit="card-music-desc">Original music videos and one-man orchestra performances.</p>
+      </a>
+      <a href="sheet-music.html" class="card" data-card="sheet">
+        <h3 class="editable" data-edit="card-sheet-title">Sheet Music and Streaming</h3>
+        <p class="editable" data-edit="card-sheet-desc">Sheet music, streaming releases, and original compositions.</p>
+      </a>
+      <a href="society.html" class="card" data-card="society">
+        <h3 class="editable" data-edit="card-society-title">The Digital Orchestration Society</h3>
+        <p class="editable" data-edit="card-society-desc">Request access to the community and exclusive content.</p>
+      </a>
+      <a href="shorts.html" class="card" data-card="shorts">
+        <h3 class="editable" data-edit="card-shorts-title">Shorts</h3>
+        <p class="editable" data-edit="card-shorts-desc">Quick clips, sketches, and short-form content.</p>
+      </a>
     </div>
   </section>
 
   <section>
-    <h2>Get in Touch</h2>
+    <h2 class="editable" data-edit="contact-title">Get in Touch</h2>
     <div class="contact">
-      <p>Interested in a service, lessons, access to The Digital Orchestration Society, or a collaboration? Email me:</p>
-      <a href="mailto:taylorgolightly@gmail.com" class="email">taylorgolightly@gmail.com</a>
-      <p style="margin-top: 1.5rem; color: var(--muted);">I typically reply within a few days.</p>
+      <p class="editable" data-edit="contact-text">Interested in a service, collaboration, or access to The Digital Orchestration Society? Email me:</p>
+      <a href="mailto:GolightlyAnimations@gmail.com" class="email editable" data-edit="email">GolightlyAnimations@gmail.com</a>
+      <p class="editable" data-edit="reply-note" style="margin-top: 1.5rem; color: var(--muted);">I typically reply within a few days.</p>
     </div>
   </section>
 
@@ -169,5 +196,159 @@
     <p>&copy; 2026 Golightly Animations · Taylor Golightly</p>
     <p style="margin-top: 0.5rem;"><a href="https://www.youtube.com/channel/UCscuyzam9yCNokkKHLNJjZg">YouTube</a></p>
   </footer>
+
+  <button class="editor-btn" id="editorBtn">Editor</button>
+
+  <script>
+    const PASSWORD = 'golightly';
+    let isEditor = false;
+    const STORAGE_KEY = 'golightly_edits';
+
+    function loadEdits() {
+      const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      // Apply text edits
+      document.querySelectorAll('[data-edit]').forEach(el => {
+        const key = el.dataset.edit;
+        if (data.texts && data.texts[key] !== undefined) {
+          if (el.tagName === 'A' && el.classList.contains('email')) {
+            el.textContent = data.texts[key];
+            el.href = 'mailto:' + data.texts[key];
+          } else {
+            el.innerHTML = data.texts[key];
+          }
+        }
+      });
+      // Apply card order
+      if (data.order) {
+        const container = document.getElementById('services');
+        data.order.forEach(id => {
+          const card = container.querySelector(`[data-card="${id}"]`);
+          if (card) container.appendChild(card);
+        });
+      }
+    }
+
+    function saveEdits() {
+      const texts = {};
+      document.querySelectorAll('[data-edit]').forEach(el => {
+        texts[el.dataset.edit] = el.innerHTML;
+      });
+      const order = Array.from(document.querySelectorAll('#services .card')).map(c => c.dataset.card);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ texts, order }));
+    }
+
+    function enterEditor() {
+      isEditor = true;
+      document.body.classList.add('editor-active');
+      document.getElementById('editorBtn').textContent = 'Exit Editor';
+      // Make cards draggable
+      document.querySelectorAll('.card').forEach(card => {
+        card.draggable = true;
+        card.addEventListener('dragstart', handleDragStart);
+        card.addEventListener('dragover', handleDragOver);
+        card.addEventListener('drop', handleDrop);
+        card.addEventListener('dragend', handleDragEnd);
+      });
+      // Editable texts
+      document.querySelectorAll('.editable').forEach(el => {
+        el.addEventListener('click', startEdit);
+      });
+    }
+
+    function exitEditor() {
+      isEditor = false;
+      document.body.classList.remove('editor-active');
+      document.getElementById('editorBtn').textContent = 'Editor';
+      document.querySelectorAll('.card').forEach(card => {
+        card.draggable = false;
+      });
+    }
+
+    function startEdit(e) {
+      if (!isEditor) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const el = e.currentTarget;
+      if (el.querySelector('input')) return;
+      const original = el.innerHTML;
+      const input = document.createElement('input');
+      input.className = 'edit-input';
+      input.value = el.textContent.trim();
+      el.innerHTML = '';
+      el.appendChild(input);
+      input.focus();
+      input.select();
+
+      const finish = (save) => {
+        if (save) {
+          const newText = input.value;
+          if (el.tagName === 'A' && el.classList.contains('email')) {
+            el.textContent = newText;
+            el.href = 'mailto:' + newText;
+          } else {
+            el.innerHTML = newText.replace(/\n/g, '<br>');
+          }
+          saveEdits();
+        } else {
+          el.innerHTML = original;
+        }
+      };
+
+      input.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Enter') {
+          ev.preventDefault();
+          finish(true);
+        } else if (ev.key === 'Escape') {
+          finish(false);
+        }
+      });
+      input.addEventListener('blur', () => finish(true));
+    }
+
+    let dragged = null;
+    function handleDragStart(e) {
+      dragged = e.target.closest('.card');
+      e.dataTransfer.effectAllowed = 'move';
+    }
+    function handleDragOver(e) {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'move';
+    }
+    function handleDrop(e) {
+      e.preventDefault();
+      const target = e.target.closest('.card');
+      if (target && dragged && target !== dragged) {
+        const container = document.getElementById('services');
+        const cards = Array.from(container.children);
+        const draggedIndex = cards.indexOf(dragged);
+        const targetIndex = cards.indexOf(target);
+        if (draggedIndex < targetIndex) {
+          container.insertBefore(dragged, target.nextSibling);
+        } else {
+          container.insertBefore(dragged, target);
+        }
+        saveEdits();
+      }
+    }
+    function handleDragEnd() {
+      dragged = null;
+    }
+
+    document.getElementById('editorBtn').addEventListener('click', () => {
+      if (isEditor) {
+        exitEditor();
+        return;
+      }
+      const pass = prompt('Enter editor password:');
+      if (pass === PASSWORD) {
+        enterEditor();
+      } else if (pass !== null) {
+        alert('Incorrect password');
+      }
+    });
+
+    // Load saved edits on page load
+    loadEdits();
+  </script>
 </body>
 </html>
