@@ -15,6 +15,7 @@
       --muted: #a0a0b0;
       --piano-blue: #1e40af;
       --piano-light: #93c5fd;
+      --red: #ff4d4d;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -49,17 +50,31 @@
       margin-left: auto;
       margin-right: auto;
     }
+    .button-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
     .btn {
       display: inline-block;
-      margin-top: 1.5rem;
       padding: 0.85rem 1.8rem;
       background: var(--accent2);
       color: white;
       border-radius: 999px;
       font-weight: 600;
       transition: transform 0.15s, background 0.15s, box-shadow 0.15s;
+      text-decoration: none;
     }
-    .btn:hover { background: #2563eb; transform: translateY(-2px); text-decoration: none; box-shadow: 0 4px 12px rgba(59,130,246,0.4); }
+    .btn:hover { background: #2563eb; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(59,130,246,0.4); }
+    .btn-red {
+      background: var(--red);
+    }
+    .btn-red:hover {
+      background: #ff3333;
+      box-shadow: 0 4px 12px rgba(255,77,77,0.4);
+    }
     section { padding: 4rem 1.5rem; max-width: 1100px; margin: 0 auto; }
     h2 {
       font-size: 2.2rem;
@@ -139,6 +154,9 @@
     .editor-active .card:active {
       cursor: grabbing;
     }
+    .editor-active .btn {
+      cursor: text;
+    }
     .edit-input {
       width: 100%;
       background: #0f0f13;
@@ -154,7 +172,13 @@
   <header>
     <h1 class="editable" data-edit="title">Golightly Animations</h1>
     <p class="editable" data-edit="tagline">Music + Legos = Awesomeness!!<br>One-man orchestra, stop-motion, and creative projects.</p>
-    <a href="https://www.youtube.com/channel/UCscuyzam9yCNokkKHLNJjZg" class="btn" target="_blank" rel="noopener">Watch on YouTube</a>
+    <div class="button-group">
+      <a href="https://www.youtube.com/channel/UCscuyzam9yCNokkKHLNJjZg" class="btn btn-red" data-btn="youtube" target="_blank" rel="noopener">Watch on YouTube</a>
+      <a href="#" class="btn" data-btn="stream">Stream my Music</a>
+      <a href="#" class="btn" data-btn="editing">Video Editing Services</a>
+      <a href="#" class="btn" data-btn="play">Play in The Digital Orchestration Society</a>
+      <a href="#" class="btn" data-btn="shop">Shop</a>
+    </div>
   </header>
 
   <section>
@@ -226,6 +250,16 @@
           if (card) container.appendChild(card);
         });
       }
+      // Apply button colors
+      if (data.buttonColors) {
+        Object.entries(data.buttonColors).forEach(([id, color]) => {
+          const btn = document.querySelector(`[data-btn="${id}"]`);
+          if (btn) {
+            btn.style.backgroundColor = color;
+            btn.style.background = color; // override class
+          }
+        });
+      }
     }
 
     function saveEdits() {
@@ -234,7 +268,14 @@
         texts[el.dataset.edit] = el.innerHTML;
       });
       const order = Array.from(document.querySelectorAll('#services .card')).map(c => c.dataset.card);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ texts, order }));
+      const buttonColors = {};
+      document.querySelectorAll('[data-btn]').forEach(btn => {
+        const id = btn.dataset.btn;
+        if (btn.style.backgroundColor || btn.style.background) {
+          buttonColors[id] = btn.style.backgroundColor || btn.style.background;
+        }
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ texts, order, buttonColors }));
     }
 
     function enterEditor() {
@@ -249,9 +290,13 @@
         card.addEventListener('drop', handleDrop);
         card.addEventListener('dragend', handleDragEnd);
       });
-      // Editable texts
-      document.querySelectorAll('.editable').forEach(el => {
+      // Editable texts (including button texts)
+      document.querySelectorAll('.editable, .btn').forEach(el => {
         el.addEventListener('click', startEdit);
+      });
+      // Right-click for button color
+      document.querySelectorAll('.btn').forEach(btn => {
+        btn.addEventListener('contextmenu', changeButtonColor);
       });
     }
 
@@ -303,6 +348,18 @@
         }
       });
       input.addEventListener('blur', () => finish(true));
+    }
+
+    function changeButtonColor(e) {
+      if (!isEditor) return;
+      e.preventDefault();
+      const btn = e.currentTarget;
+      const color = prompt('Enter color for this button (e.g. #ff4d4d, blue, red):', btn.style.backgroundColor || '#3b82f6');
+      if (color) {
+        btn.style.backgroundColor = color;
+        btn.style.background = color;
+        saveEdits();
+      }
     }
 
     let dragged = null;
