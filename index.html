@@ -166,6 +166,44 @@
       font: inherit;
       border-radius: 4px;
     }
+    /* Style context menu */
+    #styleMenu {
+      position: fixed;
+      background: #1a1a23;
+      border: 1px solid #3b82f6;
+      border-radius: 8px;
+      padding: 0.75rem;
+      z-index: 2000;
+      display: none;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+      min-width: 200px;
+    }
+    #styleMenu label {
+      display: block;
+      font-size: 0.8rem;
+      color: #a0a0b0;
+      margin-bottom: 0.25rem;
+      margin-top: 0.5rem;
+    }
+    #styleMenu select {
+      width: 100%;
+      background: #0f0f13;
+      color: #f0f0f5;
+      border: 1px solid #3b82f6;
+      border-radius: 4px;
+      padding: 0.35rem;
+      font-size: 0.9rem;
+    }
+    #styleMenu button {
+      margin-top: 0.75rem;
+      width: 100%;
+      background: #3b82f6;
+      color: white;
+      border: none;
+      padding: 0.4rem;
+      border-radius: 4px;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -223,10 +261,43 @@
 
   <button class="editor-btn" id="editorBtn">Editor</button>
 
+  <!-- Style context menu -->
+  <div id="styleMenu">
+    <label>Color</label>
+    <select id="colorSelect">
+      <option value="">Default</option>
+      <option value="#f0f0f5">White</option>
+      <option value="#60a5fa">Light Blue</option>
+      <option value="#3b82f6">Blue</option>
+      <option value="#1e40af">Dark Blue</option>
+      <option value="#93c5fd">Piano Light</option>
+      <option value="#ff4d4d">Red</option>
+      <option value="#a0a0b0">Muted</option>
+      <option value="#22c55e">Green</option>
+      <option value="#eab308">Yellow</option>
+      <option value="#a855f7">Purple</option>
+    </select>
+    <label>Font</label>
+    <select id="fontSelect">
+      <option value="">Default</option>
+      <option value="system-ui, sans-serif">System</option>
+      <option value="Arial, sans-serif">Arial</option>
+      <option value="Georgia, serif">Georgia</option>
+      <option value="'Times New Roman', serif">Times New Roman</option>
+      <option value="'Courier New', monospace">Courier New</option>
+      <option value="Impact, sans-serif">Impact</option>
+      <option value="'Comic Sans MS', cursive">Comic Sans</option>
+      <option value="Verdana, sans-serif">Verdana</option>
+      <option value="'Trebuchet MS', sans-serif">Trebuchet</option>
+    </select>
+    <button type="button" id="applyStyle">Apply</button>
+  </div>
+
   <script>
     const PASSWORD = 'golightly';
     let isEditor = false;
     const STORAGE_KEY = 'golightly_edits';
+    let currentStyleTarget = null;
 
     function loadEdits() {
       const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
@@ -256,7 +327,21 @@
           const btn = document.querySelector(`[data-btn="${id}"]`);
           if (btn) {
             btn.style.backgroundColor = color;
-            btn.style.background = color; // override class
+            btn.style.background = color;
+          }
+        });
+      }
+      // Apply text styles (color + font)
+      if (data.styles) {
+        Object.entries(data.styles).forEach(([key, style]) => {
+          const el = document.querySelector(`[data-edit="${key}"]`);
+          if (el) {
+            if (style.color) {
+              el.style.color = style.color;
+              el.style.background = 'none';
+              el.style.webkitTextFillColor = style.color;
+            }
+            if (style.fontFamily) el.style.fontFamily = style.fontFamily;
           }
         });
       }
@@ -275,7 +360,15 @@
           buttonColors[id] = btn.style.backgroundColor || btn.style.background;
         }
       });
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ texts, order, buttonColors }));
+      const styles = {};
+      document.querySelectorAll('[data-edit]').forEach(el => {
+        const key = el.dataset.edit;
+        const style = {};
+        if (el.style.color) style.color = el.style.color;
+        if (el.style.fontFamily) style.fontFamily = el.style.fontFamily;
+        if (Object.keys(style).length) styles[key] = style;
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ texts, order, buttonColors, styles }));
     }
 
     function enterEditor() {
@@ -294,9 +387,13 @@
       document.querySelectorAll('.editable, .btn').forEach(el => {
         el.addEventListener('click', startEdit);
       });
-      // Right-click for button color
+      // Right-click for button color (existing)
       document.querySelectorAll('.btn').forEach(btn => {
         btn.addEventListener('contextmenu', changeButtonColor);
+      });
+      // Right-click for text style menu
+      document.querySelectorAll('.editable').forEach(el => {
+        el.addEventListener('contextmenu', showStyleMenu);
       });
     }
 
@@ -307,6 +404,7 @@
       document.querySelectorAll('.card').forEach(card => {
         card.draggable = false;
       });
+      hideStyleMenu();
     }
 
     function startEdit(e) {
@@ -361,6 +459,57 @@
         saveEdits();
       }
     }
+
+    function showStyleMenu(e) {
+      if (!isEditor) return;
+      e.preventDefault();
+      e.stopPropagation();
+      currentStyleTarget = e.currentTarget;
+      const menu = document.getElementById('styleMenu');
+      menu.style.display = 'block';
+      menu.style.left = Math.min(e.clientX, window.innerWidth - 220) + 'px';
+      menu.style.top = Math.min(e.clientY, window.innerHeight - 180) + 'px';
+
+      // Pre-select current values
+      const colorSelect = document.getElementById('colorSelect');
+      const fontSelect = document.getElementById('fontSelect');
+      colorSelect.value = currentStyleTarget.style.color || '';
+      fontSelect.value = currentStyleTarget.style.fontFamily || '';
+    }
+
+    function hideStyleMenu() {
+      document.getElementById('styleMenu').style.display = 'none';
+      currentStyleTarget = null;
+    }
+
+    document.getElementById('applyStyle').addEventListener('click', () => {
+      if (!currentStyleTarget) return;
+      const color = document.getElementById('colorSelect').value;
+      const font = document.getElementById('fontSelect').value;
+      if (color) {
+        currentStyleTarget.style.color = color;
+        currentStyleTarget.style.background = 'none';
+        currentStyleTarget.style.webkitTextFillColor = color;
+      } else {
+        currentStyleTarget.style.color = '';
+        currentStyleTarget.style.background = '';
+        currentStyleTarget.style.webkitTextFillColor = '';
+      }
+      if (font) {
+        currentStyleTarget.style.fontFamily = font;
+      } else {
+        currentStyleTarget.style.fontFamily = '';
+      }
+      saveEdits();
+      hideStyleMenu();
+    });
+
+    // Hide menu when clicking elsewhere
+    document.addEventListener('click', (e) => {
+      if (!document.getElementById('styleMenu').contains(e.target)) {
+        hideStyleMenu();
+      }
+    });
 
     let dragged = null;
     function handleDragStart(e) {
