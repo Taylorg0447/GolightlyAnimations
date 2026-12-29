@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Golightly Animations</title>
+  <meta name="description" content="Official site for Golightly Animations – Lego animations, one-man orchestra music, video editing, piano lessons, juggling, and The Digital Orchestration Society.">
+  <style>
+    :root {
+      --bg: #0f0f13;
+      --card: #1a1a23;
+      --accent: #ff4d4d;
+      --accent2: #4dabff;
+      --text: #f0f0f5;
+      --muted: #a0a0b0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      padding: 4rem 1.5rem 3rem;
+      text-align: center;
+      background: linear-gradient(180deg, #1a1a23 0%, var(--bg) 100%);
+    }
+    header h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    header p {
+      margin-top: 1rem;
+      font-size: 1.25rem;
+      color: var(--muted);
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 1.5rem;
+      padding: 0.85rem 1.8rem;
+      background: var(--accent);
+      color: white;
+      border-radius: 999px;
+      font-weight: 600;
+      transition: transform 0.15s, background 0.15s;
+    }
+    .btn:hover { background: #ff3333; transform: translateY(-2px); text-decoration: none; }
+    section { padding: 4rem 1.5rem; max-width: 1100px; margin: 0 auto; }
+    h2 {
+      font-size: 2.2rem;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 1.8rem;
+      border: 1px solid #2a2a38;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent2);
+    }
+    .card h3 { font-size: 1.3rem; margin-bottom: 0.5rem; color: var(--accent2); }
+    .card p { color: var(--muted); }
+    .contact {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 2.5rem;
+      text-align: center;
+      margin-top: 2rem;
+    }
+    .contact a.email {
+      display: inline-block;
+      margin-top: 1rem;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid #2a2a38;
+    }
+    .youtube-embed {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      max-width: 800px;
+      margin: 2rem auto;
+      border-radius: 12px;
+    }
+    .youtube-embed iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Golightly Animations</h1>
+    <p>Music + Legos = Awesomeness!!<br>One-man orchestra, stop-motion, and creative projects.</p>
+    <a href="https://www.youtube.com/channel/UCscuyzam9yCNokkKHLNJjZg" class="btn" target="_blank" rel="noopener">Watch on YouTube</a>
+  </header>
+
+  <section>
+    <h2>What I Do</h2>
+    <div class="services">
+      <div class="card">
+        <h3>Lego Animations</h3>
+        <p>Stop-motion and creative Lego shorts, skits, and music videos.</p>
+      </div>
+      <div class="card">
+        <h3>Video Editing</h3>
+        <p>Custom video editing services for creators and projects.</p>
+      </div>
+      <div class="card">
+        <h3>Piano Lessons</h3>
+        <p>Personalized piano instruction — from beginners to advanced.</p>
+      </div>
+      <div class="card">
+        <h3>Juggling</h3>
+        <p>Juggling performances, lessons, or collaborative projects.</p>
+      </div>
+      <div class="card">
+        <h3>One-Man Orchestra</h3>
+        <p>Multi-instrument performances and original music arrangements.</p>
+      </div>
+      <div class="card">
+        <h3>The Digital Orchestration Society</h3>
+        <p>Request access to the community and exclusive content.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Get in Touch</h2>
+    <div class="contact">
+      <p>Interested in a service, lessons, access to The Digital Orchestration Society, or a collaboration? Email me:</p>
+      <a href="mailto:taylorgolightly@gmail.com" class="email">taylorgolightly@gmail.com</a>
+      <p style="margin-top: 1.5rem; color: var(--muted);">I typically reply within a few days.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Golightly Animations · Taylor Golightly</p>
+    <p style="margin-top: 0.5rem;"><a href="https://www.youtube.com/channel/UCscuyzam9yCNokkKHLNJjZg">YouTube</a></p>
+  </footer>
+</body>
+</html>
