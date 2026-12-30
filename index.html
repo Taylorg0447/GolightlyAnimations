@@ -8,7 +8,7 @@
   <meta property="og:title" content="Taylor Golightly | Lego Animations, Music & More">
   <meta property="og:description" content="Lego animations, music videos, video editing, piano lessons, and The Digital Orchestration Society.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://taylorg0447.github.io/GolightlyAnimations/">
+  <meta property="og:image" content="header-banner.jpg">
   <style>
     :root {
       --bg: #0f0f13;
@@ -30,30 +30,28 @@
       position: relative;
       min-height: 100vh;
     }
-    #bg-video {
-      position: fixed;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      object-fit: cover;
-      z-index: -2;
-      opacity: 0.45;
-      pointer-events: none;
-    }
-    .bg-overlay {
-      position: fixed;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      background: rgba(15,15,19,0.55);
-      z-index: -1;
-      pointer-events: none;
-    }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    header {
-      padding: 4rem 1.5rem 2.5rem;
-      text-align: center;
-      background: linear-gradient(180deg, rgba(26,26,35,0.9) 0%, rgba(15,15,19,0.5) 100%);
+    /* Top banner */
+    .hero-banner {
+      height: 55vh;
+      min-height: 320px;
+      background: url('header-banner.jpg') center/cover no-repeat;
       position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .hero-banner::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.15) 0%, rgba(15,15,19,0.85) 100%);
+    }
+    header {
+      padding: 2rem 1.5rem 2.5rem;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      width: 100%;
     }
     header h1 {
       font-size: clamp(2.5rem, 6vw, 4.5rem);
@@ -63,6 +61,7 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.5);
     }
     header p {
       margin-top: 1rem;
@@ -98,7 +97,32 @@
     .btn:hover { background: #2563eb; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(59,130,246,0.4); }
     .btn-red { background: var(--red); }
     .btn-red:hover { background: #ff3333; box-shadow: 0 4px 12px rgba(255,77,77,0.4); }
-    section { padding: 3.5rem 1.5rem; max-width: 1100px; margin: 0 auto; }
+    /* Scrolling YouTube thumbs background */
+    .scroll-bg {
+      position: relative;
+      overflow: hidden;
+    }
+    .thumbs-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      opacity: 0.18;
+      pointer-events: none;
+      justify-content: center;
+      align-content: flex-start;
+      padding: 2rem;
+    }
+    .thumbs-bg img {
+      width: 280px;
+      height: 158px;
+      object-fit: cover;
+      border-radius: 8px;
+      filter: brightness(0.7);
+    }
+    section { padding: 3.5rem 1.5rem; max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
     h2 { font-size: 2.2rem; margin-bottom: 1.5rem; text-align: center; }
     .services {
       display: grid;
@@ -107,7 +131,7 @@
       margin-top: 1.5rem;
     }
     .card {
-      background: var(--card);
+      background: rgba(26,26,35,0.92);
       border-radius: 16px;
       padding: 1.8rem;
       border: 1px solid #2a2a38;
@@ -145,7 +169,7 @@
       border: none;
     }
     .contact {
-      background: var(--card);
+      background: rgba(26,26,35,0.92);
       border-radius: 20px;
       padding: 2.5rem;
       text-align: center;
@@ -178,8 +202,10 @@
       color: var(--muted);
       font-size: 0.9rem;
       border-top: 1px solid #2a2a38;
+      position: relative;
+      z-index: 1;
     }
-    /* Editor styles kept for compatibility */
+    /* Editor styles */
     .editor-btn {
       position: fixed; bottom: 1.5rem; right: 1.5rem;
       background: #374151; color: white; border: none;
@@ -206,76 +232,85 @@
   </style>
 </head>
 <body>
-  <video id="bg-video" autoplay muted loop playsinline>
-    <source src="bg-loop.mp4" type="video/mp4">
-  </video>
-  <div class="bg-overlay"></div>
-
-  <header>
-    <h1 class="editable" data-edit="title">Golightly Animations</h1>
-    <p class="editable" data-edit="tagline">Music + Legos = Awesomeness!!<br>One-man orchestra, stop-motion, and creative projects.</p>
-    <p class="offerings editable" data-edit="offerings">Lego animations • Music videos • Video editing • Piano lessons • The Digital Orchestration Society</p>
-    <div class="button-group">
-      <a href="https://www.youtube.com/channel/UCscuyzam9yCNokkKHLNJjZg" class="btn btn-red" data-btn="youtube" target="_blank" rel="noopener">Watch on YouTube</a>
-      <a href="https://open.spotify.com/artist/7syO1guXvbX9VdpvEyjSdN" class="btn" data-btn="stream" target="_blank" rel="noopener">Stream my Music</a>
-      <a href="#contact" class="btn" data-btn="editing">Video Editing Services</a>
-      <a href="https://digital-orchestration-hub.vercel.app/" class="btn" data-btn="play" target="_blank" rel="noopener">Play in The Digital Orchestration Society</a>
-      <a href="#contact" class="btn" data-btn="shop">Shop</a>
-    </div>
-  </header>
-
-  <section>
-    <h2 class="editable" data-edit="section-title">What I Do</h2>
-    <div class="services" id="services">
-      <a href="lego-animations.html" class="card" data-card="lego">
-        <h3 class="editable" data-edit="card-lego-title">Lego Animations</h3>
-        <p class="editable" data-edit="card-lego-desc">Stop-motion and creative Lego shorts, skits, and music videos.</p>
-        <p class="proof editable" data-edit="card-lego-proof">100+ videos created</p>
-      </a>
-      <a href="music-videos.html" class="card" data-card="music">
-        <h3 class="editable" data-edit="card-music-title">Music Videos</h3>
-        <p class="editable" data-edit="card-music-desc">Original music videos and one-man orchestra performances.</p>
-        <p class="proof editable" data-edit="card-music-proof">Full one-man orchestra productions</p>
-      </a>
-      <a href="sheet-music.html" class="card" data-card="sheet">
-        <h3 class="editable" data-edit="card-sheet-title">Sheet Music and Streaming</h3>
-        <p class="editable" data-edit="card-sheet-desc">Sheet music, streaming releases, and original compositions.</p>
-        <p class="proof editable" data-edit="card-sheet-proof">Available on major platforms</p>
-      </a>
-      <a href="https://digital-orchestration-hub.vercel.app/" class="card" data-card="society" target="_blank" rel="noopener">
-        <h3 class="editable" data-edit="card-society-title">The Digital Orchestration Society</h3>
-        <p class="editable" data-edit="card-society-desc">Request access to the community and exclusive content.</p>
-        <p class="proof editable" data-edit="card-society-proof">Join the remote orchestra</p>
-      </a>
-      <a href="shorts.html" class="card" data-card="shorts">
-        <h3 class="editable" data-edit="card-shorts-title">Shorts</h3>
-        <p class="editable" data-edit="card-shorts-desc">Quick clips, sketches, and short-form content.</p>
-        <p class="proof editable" data-edit="card-shorts-proof">Daily-style creative clips</p>
-      </a>
-    </div>
-  </section>
-
-  <section>
-    <h2 class="editable" data-edit="featured-title">Featured Work</h2>
-    <div class="featured">
-      <div class="featured-item">
-        <iframe src="https://www.youtube.com/embed/videoseries?list=UU" title="YouTube featured" allowfullscreen></iframe>
+  <div class="hero-banner">
+    <header>
+      <h1 class="editable" data-edit="title">Golightly Animations</h1>
+      <p class="editable" data-edit="tagline">Music + Legos = Awesomeness!!<br>One-man orchestra, stop-motion, and creative projects.</p>
+      <p class="offerings editable" data-edit="offerings">Lego animations • Music videos • Video editing • Piano lessons • The Digital Orchestration Society</p>
+      <div class="button-group">
+        <a href="https://www.youtube.com/channel/UCscuyzam9yCNokkKHLNJjZg" class="btn btn-red" data-btn="youtube" target="_blank" rel="noopener">Watch on YouTube</a>
+        <a href="https://open.spotify.com/artist/7syO1guXvbX9VdpvEyjSdN" class="btn" data-btn="stream" target="_blank" rel="noopener">Stream my Music</a>
+        <a href="#contact" class="btn" data-btn="editing">Video Editing Services</a>
+        <a href="https://digital-orchestration-hub.vercel.app/" class="btn" data-btn="play" target="_blank" rel="noopener">Play in The Digital Orchestration Society</a>
+        <a href="#contact" class="btn" data-btn="shop">Shop</a>
       </div>
-      <div class="featured-item">
-        <iframe src="https://www.youtube.com/embed/videoseries?list=UU" title="YouTube featured 2" allowfullscreen></iframe>
-      </div>
-    </div>
-    <p style="text-align:center; margin-top:1.5rem; color:var(--muted);" class="editable" data-edit="featured-note">More videos on my YouTube channel</p>
-  </section>
+    </header>
+  </div>
 
-  <section id="contact">
-    <h2 class="editable" data-edit="contact-title">Get in Touch</h2>
-    <div class="contact">
-      <p class="editable" data-edit="contact-text">Interested in a service, collaboration, piano lessons, video editing, or access to The Digital Orchestration Society? Email me:</p>
-      <a href="mailto:GolightlyAnimations@gmail.com" class="email editable" data-edit="email">GolightlyAnimations@gmail.com</a>
-      <p class="editable" data-edit="reply-note" style="margin-top: 1.5rem; color: var(--muted);">I typically reply within a few days.</p>
+  <div class="scroll-bg">
+    <div class="thumbs-bg">
+      <!-- Replace these with your actual YouTube video IDs -->
+      <img src="https://img.youtube.com/vi/dQw4w9WgXcQ/mqdefault.jpg" alt="YouTube thumb">
+      <img src="https://img.youtube.com/vi/dQw4w9WgXcQ/mqdefault.jpg" alt="YouTube thumb">
+      <img src="https://img.youtube.com/vi/dQw4w9WgXcQ/mqdefault.jpg" alt="YouTube thumb">
+      <img src="https://img.youtube.com/vi/dQw4w9WgXcQ/mqdefault.jpg" alt="YouTube thumb">
+      <img src="https://img.youtube.com/vi/dQw4w9WgXcQ/mqdefault.jpg" alt="YouTube thumb">
+      <img src="https://img.youtube.com/vi/dQw4w9WgXcQ/mqdefault.jpg" alt="YouTube thumb">
     </div>
-  </section>
+
+    <section>
+      <h2 class="editable" data-edit="section-title">What I Do</h2>
+      <div class="services" id="services">
+        <a href="lego-animations.html" class="card" data-card="lego">
+          <h3 class="editable" data-edit="card-lego-title">Lego Animations</h3>
+          <p class="editable" data-edit="card-lego-desc">Stop-motion and creative Lego shorts, skits, and music videos.</p>
+          <p class="proof editable" data-edit="card-lego-proof">100+ videos created</p>
+        </a>
+        <a href="music-videos.html" class="card" data-card="music">
+          <h3 class="editable" data-edit="card-music-title">Music Videos</h3>
+          <p class="editable" data-edit="card-music-desc">Original music videos and one-man orchestra performances.</p>
+          <p class="proof editable" data-edit="card-music-proof">Full one-man orchestra productions</p>
+        </a>
+        <a href="sheet-music.html" class="card" data-card="sheet">
+          <h3 class="editable" data-edit="card-sheet-title">Sheet Music and Streaming</h3>
+          <p class="editable" data-edit="card-sheet-desc">Sheet music, streaming releases, and original compositions.</p>
+          <p class="proof editable" data-edit="card-sheet-proof">Available on major platforms</p>
+        </a>
+        <a href="https://digital-orchestration-hub.vercel.app/" class="card" data-card="society" target="_blank" rel="noopener">
+          <h3 class="editable" data-edit="card-society-title">The Digital Orchestration Society</h3>
+          <p class="editable" data-edit="card-society-desc">Request access to the community and exclusive content.</p>
+          <p class="proof editable" data-edit="card-society-proof">Join the remote orchestra</p>
+        </a>
+        <a href="shorts.html" class="card" data-card="shorts">
+          <h3 class="editable" data-edit="card-shorts-title">Shorts</h3>
+          <p class="editable" data-edit="card-shorts-desc">Quick clips, sketches, and short-form content.</p>
+          <p class="proof editable" data-edit="card-shorts-proof">Daily-style creative clips</p>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="editable" data-edit="featured-title">Featured Work</h2>
+      <div class="featured">
+        <div class="featured-item">
+          <iframe src="https://www.youtube.com/embed/videoseries?list=UU" title="YouTube featured" allowfullscreen></iframe>
+        </div>
+        <div class="featured-item">
+          <iframe src="https://www.youtube.com/embed/videoseries?list=UU" title="YouTube featured 2" allowfullscreen></iframe>
+        </div>
+      </div>
+      <p style="text-align:center; margin-top:1.5rem; color:var(--muted);" class="editable" data-edit="featured-note">More videos on my YouTube channel</p>
+    </section>
+
+    <section id="contact">
+      <h2 class="editable" data-edit="contact-title">Get in Touch</h2>
+      <div class="contact">
+        <p class="editable" data-edit="contact-text">Interested in a service, collaboration, piano lessons, video editing, or access to The Digital Orchestration Society? Email me:</p>
+        <a href="mailto:GolightlyAnimations@gmail.com" class="email editable" data-edit="email">GolightlyAnimations@gmail.com</a>
+        <p class="editable" data-edit="reply-note" style="margin-top: 1.5rem; color: var(--muted);">I typically reply within a few days.</p>
+      </div>
+    </section>
+  </div>
 
   <footer>
     <p>&copy; 2026 Golightly Animations · Taylor Golightly</p>
