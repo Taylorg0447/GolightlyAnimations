@@ -9,6 +9,8 @@
   <meta property="og:description" content="Lego animations, music videos, video editing, piano lessons, and The Digital Orchestration Society.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="header-banner.jpg.jpg">
+  <link rel="icon" type="image/jpeg" href="favicon.jpg">
+  <link rel="apple-touch-icon" href="favicon.jpg">
   <style>
     :root {
       --bg: #0f0f13;
@@ -441,7 +443,6 @@
       dragging.dataset.tx = nx;
       dragging.dataset.ty = ny;
 
-      // Alignment guides
       const rect = dragging.getBoundingClientRect();
       const cx = rect.left + rect.width / 2;
       const cy = rect.top + rect.height / 2;
