@@ -4,21 +4,315 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Music Videos | Golightly Animations</title>
+  <link rel="icon" type="image/jpeg" href="favicon.jpg">
   <style>
-    body { font-family: system-ui, sans-serif; background: #0f0f13; color: #f0f0f5; padding: 2rem; max-width: 800px; margin: 0 auto; line-height: 1.6; }
+    body { font-family: system-ui, sans-serif; background: #0f0f13; color: #f0f0f5; padding: 2rem; max-width: 800px; margin: 0 auto; line-height: 1.6; position: relative; }
     a { color: #60a5fa; }
     h1 { font-size: 2.5rem; margin-bottom: 1rem; background: linear-gradient(90deg, #1e40af, #93c5fd); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     .back { display: inline-block; margin-bottom: 2rem; }
     .cta { display: inline-block; margin-top: 1.5rem; padding: 0.8rem 1.6rem; background: #3b82f6; color: white; border-radius: 999px; font-weight: 600; text-decoration: none; }
     .cta:hover { background: #2563eb; }
+    .editor-btn {
+      position: fixed; bottom: 1.5rem; right: 1.5rem;
+      background: #374151; color: white; border: none;
+      padding: 0.6rem 1rem; border-radius: 8px;
+      cursor: pointer; font-size: 0.9rem; z-index: 1000; opacity: 0.7;
+    }
+    .editor-btn:hover { opacity: 1; }
+    .editor-active .editable { outline: 1px dashed #60a5fa; cursor: text; position: relative; }
+    .editor-active .movable { cursor: move; }
+    .drag-handle {
+      position: absolute; width: 8px; height: 8px; background: #60a5fa;
+      border: 1px solid white; border-radius: 1px; z-index: 10; display: none;
+    }
+    .editor-active .movable .drag-handle { display: block; }
+    .drag-handle.tl { top: -4px; left: -4px; }
+    .drag-handle.tr { top: -4px; right: -4px; }
+    .drag-handle.bl { bottom: -4px; left: -4px; }
+    .drag-handle.br { bottom: -4px; right: -4px; }
+    .align-guide { position: fixed; background: #60a5fa; opacity: 0.6; z-index: 9999; pointer-events: none; display: none; }
+    .align-guide.v { width: 1px; top: 0; bottom: 0; }
+    .align-guide.h { height: 1px; left: 0; right: 0; }
+    .edit-input { width: 100%; background: #0f0f13; color: #f0f0f5; border: 1px solid #60a5fa; padding: 0.25rem; font: inherit; border-radius: 4px; }
+    #styleMenu {
+      position: fixed; background: #1a1a23; border: 1px solid #3b82f6;
+      border-radius: 8px; padding: 0.75rem; z-index: 2000; display: none;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5); min-width: 200px;
+    }
+    #styleMenu label { display: block; font-size: 0.8rem; color: #a0a0b0; margin-bottom: 0.25rem; margin-top: 0.5rem; }
+    #styleMenu select { width: 100%; background: #0f0f13; color: #f0f0f5; border: 1px solid #3b82f6; border-radius: 4px; padding: 0.35rem; font-size: 0.9rem; }
+    #styleMenu button { margin-top: 0.75rem; width: 100%; background: #3b82f6; color: white; border: none; padding: 0.4rem; border-radius: 4px; cursor: pointer; }
   </style>
 </head>
 <body>
   <a href="index.html" class="back">← Back to Home</a>
-  <h1>Music Videos</h1>
-  <p>Original music videos and one-man orchestra performances. I write, perform, and produce complete music videos.</p>
-  <p><strong>What I offer:</strong> Full music video production, one-man orchestra arrangements, and original song videos.</p>
-  <p>More examples coming soon. For custom music video work:</p>
-  <a href="mailto:GolightlyAnimations@gmail.com" class="cta">Email me to book</a>
+  <h1 class="editable movable" data-edit="mv-title">Music Videos</h1>
+  <p class="editable movable" data-edit="mv-desc1">Original music videos and one-man orchestra performances. I write, perform, and produce complete music videos.</p>
+  <p class="editable movable" data-edit="mv-desc2"><strong>What I offer:</strong> Full music video production, one-man orchestra arrangements, and original song videos.</p>
+  <p class="editable movable" data-edit="mv-desc3">More examples coming soon. For custom music video work:</p>
+  <a href="mailto:GolightlyAnimations@gmail.com" class="cta editable movable" data-edit="mv-cta">Email me to book</a>
+
+  <button class="editor-btn" id="editorBtn">Editor</button>
+
+  <div id="styleMenu">
+    <label>Color</label>
+    <select id="colorSelect">
+      <option value="">Default</option>
+      <option value="#f0f0f5">White</option>
+      <option value="#60a5fa">Light Blue</option>
+      <option value="#3b82f6">Blue</option>
+      <option value="#1e40af">Dark Blue</option>
+      <option value="#93c5fd">Piano Light</option>
+      <option value="#ff4d4d">Red</option>
+      <option value="#a0a0b0">Muted</option>
+      <option value="#22c55e">Green</option>
+      <option value="#eab308">Yellow</option>
+      <option value="#a855f7">Purple</option>
+    </select>
+    <label>Font</label>
+    <select id="fontSelect">
+      <option value="">Default</option>
+      <option value="system-ui, sans-serif">System</option>
+      <option value="Arial, sans-serif">Arial</option>
+      <option value="Georgia, serif">Georgia</option>
+      <option value="'Times New Roman', serif">Times New Roman</option>
+      <option value="'Courier New', monospace">Courier New</option>
+      <option value="Impact, sans-serif">Impact</option>
+      <option value="'Comic Sans MS', cursive">Comic Sans</option>
+      <option value="Verdana, sans-serif">Verdana</option>
+      <option value="'Trebuchet MS', sans-serif">Trebuchet</option>
+    </select>
+    <button type="button" id="applyStyle">Apply</button>
+  </div>
+
+  <div id="guideV" class="align-guide v"></div>
+  <div id="guideH" class="align-guide h"></div>
+
+  <script>
+    const PASSWORD = 'golightly';
+    let isEditor = false;
+    const STORAGE_KEY = 'golightly_edits';
+    let currentStyleTarget = null;
+    const GRID = 10;
+
+    function loadEdits() {
+      const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      document.querySelectorAll('[data-edit]').forEach(el => {
+        const key = el.dataset.edit;
+        if (data.texts && data.texts[key] !== undefined) {
+          el.innerHTML = data.texts[key];
+        }
+      });
+      if (data.styles) {
+        Object.entries(data.styles).forEach(([key, style]) => {
+          const el = document.querySelector(`[data-edit="${key}"]`);
+          if (el) {
+            if (style.color) {
+              el.style.color = style.color;
+              el.style.background = 'none';
+              el.style.webkitTextFillColor = style.color;
+            }
+            if (style.fontFamily) el.style.fontFamily = style.fontFamily;
+          }
+        });
+      }
+      if (data.positions) {
+        Object.entries(data.positions).forEach(([key, pos]) => {
+          const el = document.querySelector(`[data-edit="${key}"]`);
+          if (el && pos.x !== undefined) {
+            el.style.transform = `translate(${pos.x}px, ${pos.y}px)`;
+            el.dataset.tx = pos.x;
+            el.dataset.ty = pos.y;
+          }
+        });
+      }
+    }
+
+    function saveEdits() {
+      const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      data.texts = data.texts || {};
+      data.styles = data.styles || {};
+      data.positions = data.positions || {};
+      document.querySelectorAll('[data-edit]').forEach(el => {
+        data.texts[el.dataset.edit] = el.innerHTML;
+        const style = {};
+        if (el.style.color) style.color = el.style.color;
+        if (el.style.fontFamily) style.fontFamily = el.style.fontFamily;
+        if (Object.keys(style).length) data.styles[el.dataset.edit] = style;
+        if (el.dataset.tx || el.dataset.ty) {
+          data.positions[el.dataset.edit] = { x: parseFloat(el.dataset.tx || 0), y: parseFloat(el.dataset.ty || 0) };
+        }
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function addHandles(el) {
+      if (el.querySelector('.drag-handle')) return;
+      ['tl','tr','bl','br'].forEach(pos => {
+        const h = document.createElement('div');
+        h.className = 'drag-handle ' + pos;
+        el.appendChild(h);
+      });
+    }
+
+    function enterEditor() {
+      isEditor = true;
+      document.body.classList.add('editor-active');
+      document.getElementById('editorBtn').textContent = 'Exit Editor';
+      document.querySelectorAll('.movable').forEach(el => {
+        addHandles(el);
+        el.addEventListener('mousedown', startDrag);
+      });
+      document.querySelectorAll('.editable').forEach(el => {
+        el.addEventListener('click', startEdit);
+        el.addEventListener('contextmenu', showStyleMenu);
+      });
+    }
+
+    function exitEditor() {
+      isEditor = false;
+      document.body.classList.remove('editor-active');
+      document.getElementById('editorBtn').textContent = 'Editor';
+      hideStyleMenu();
+      document.querySelectorAll('.align-guide').forEach(g => g.style.display = 'none');
+    }
+
+    let dragging = null, startX, startY, origX, origY;
+    function startDrag(e) {
+      if (!isEditor || e.target.classList.contains('drag-handle')) return;
+      if (e.target.tagName === 'INPUT' || e.target.closest('input')) return;
+      e.preventDefault();
+      dragging = e.currentTarget;
+      startX = e.clientX;
+      startY = e.clientY;
+      origX = parseFloat(dragging.dataset.tx || 0);
+      origY = parseFloat(dragging.dataset.ty || 0);
+      document.addEventListener('mousemove', onDrag);
+      document.addEventListener('mouseup', stopDrag);
+    }
+
+    function onDrag(e) {
+      if (!dragging) return;
+      let dx = e.clientX - startX;
+      let dy = e.clientY - startY;
+      let nx = Math.round((origX + dx) / GRID) * GRID;
+      let ny = Math.round((origY + dy) / GRID) * GRID;
+      dragging.style.transform = `translate(${nx}px, ${ny}px)`;
+      dragging.dataset.tx = nx;
+      dragging.dataset.ty = ny;
+
+      const rect = dragging.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const winCx = window.innerWidth / 2;
+      const winCy = window.innerHeight / 2;
+      const guideV = document.getElementById('guideV');
+      const guideH = document.getElementById('guideH');
+      guideV.style.display = Math.abs(cx - winCx) < 8 ? 'block' : 'none';
+      if (guideV.style.display === 'block') guideV.style.left = winCx + 'px';
+      guideH.style.display = Math.abs(cy - winCy) < 8 ? 'block' : 'none';
+      if (guideH.style.display === 'block') guideH.style.top = winCy + 'px';
+    }
+
+    function stopDrag() {
+      if (dragging) {
+        saveEdits();
+        dragging = null;
+        document.querySelectorAll('.align-guide').forEach(g => g.style.display = 'none');
+      }
+      document.removeEventListener('mousemove', onDrag);
+      document.removeEventListener('mouseup', stopDrag);
+    }
+
+    function startEdit(e) {
+      if (!isEditor) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const el = e.currentTarget;
+      if (el.querySelector('input')) return;
+      const original = el.innerHTML;
+      const input = document.createElement('input');
+      input.className = 'edit-input';
+      input.value = el.textContent.trim();
+      el.innerHTML = '';
+      el.appendChild(input);
+      input.focus();
+      input.select();
+
+      const finish = (save) => {
+        if (save) {
+          el.innerHTML = input.value.replace(/\n/g, '<br>');
+          saveEdits();
+        } else {
+          el.innerHTML = original;
+        }
+      };
+
+      input.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Enter') {
+          ev.preventDefault();
+          finish(true);
+        } else if (ev.key === 'Escape') {
+          finish(false);
+        }
+      });
+      input.addEventListener('blur', () => finish(true));
+    }
+
+    function showStyleMenu(e) {
+      if (!isEditor) return;
+      e.preventDefault();
+      e.stopPropagation();
+      currentStyleTarget = e.currentTarget;
+      const menu = document.getElementById('styleMenu');
+      menu.style.display = 'block';
+      menu.style.left = Math.min(e.clientX, window.innerWidth - 220) + 'px';
+      menu.style.top = Math.min(e.clientY, window.innerHeight - 180) + 'px';
+      document.getElementById('colorSelect').value = currentStyleTarget.style.color || '';
+      document.getElementById('fontSelect').value = currentStyleTarget.style.fontFamily || '';
+    }
+
+    function hideStyleMenu() {
+      document.getElementById('styleMenu').style.display = 'none';
+      currentStyleTarget = null;
+    }
+
+    document.getElementById('applyStyle').addEventListener('click', () => {
+      if (!currentStyleTarget) return;
+      const color = document.getElementById('colorSelect').value;
+      const font = document.getElementById('fontSelect').value;
+      if (color) {
+        currentStyleTarget.style.color = color;
+        currentStyleTarget.style.background = 'none';
+        currentStyleTarget.style.webkitTextFillColor = color;
+      } else {
+        currentStyleTarget.style.color = '';
+        currentStyleTarget.style.background = '';
+        currentStyleTarget.style.webkitTextFillColor = '';
+      }
+      if (font) {
+        currentStyleTarget.style.fontFamily = font;
+      } else {
+        currentStyleTarget.style.fontFamily = '';
+      }
+      saveEdits();
+      hideStyleMenu();
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!document.getElementById('styleMenu').contains(e.target)) {
+        hideStyleMenu();
+      }
+    });
+
+    document.getElementById('editorBtn').addEventListener('click', () => {
+      if (isEditor) { exitEditor(); return; }
+      const pass = prompt('Enter editor password:');
+      if (pass === PASSWORD) { enterEditor(); }
+      else if (pass !== null) { alert('Incorrect password'); }
+    });
+
+    loadEdits();
+  </script>
 </body>
 </html>
