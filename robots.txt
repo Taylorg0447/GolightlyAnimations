@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://taylorg0447.github.io/GolightlyAnimations/sitemap.xml
