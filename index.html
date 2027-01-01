@@ -9,7 +9,6 @@
   <meta property="og:description" content="Lego animations, music videos, video editing, piano lessons, and The Digital Orchestration Society.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="header-banner.jpg.jpg">
-  <!-- rebuild marker -->
   <style>
     :root {
       --bg: #0f0f13;
@@ -31,7 +30,6 @@
       position: relative;
       min-height: 100vh;
     }
-    /* Top banner */
     .hero-banner {
       height: 55vh;
       min-height: 320px;
@@ -98,126 +96,67 @@
     .btn:hover { background: #2563eb; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(59,130,246,0.4); }
     .btn-red { background: var(--red); }
     .btn-red:hover { background: #ff3333; box-shadow: 0 4px 12px rgba(255,77,77,0.4); }
-    /* Scrolling YouTube thumbs background */
-    .scroll-bg {
-      position: relative;
-      overflow: hidden;
-    }
+    .scroll-bg { position: relative; overflow: hidden; }
     .thumbs-bg {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      opacity: 0.18;
-      pointer-events: none;
-      justify-content: center;
-      align-content: flex-start;
-      padding: 2rem;
+      position: absolute; inset: 0; z-index: 0;
+      display: flex; flex-wrap: wrap; gap: 1rem; opacity: 0.18;
+      pointer-events: none; justify-content: center; align-content: flex-start; padding: 2rem;
     }
-    .thumbs-bg img {
-      width: 280px;
-      height: 158px;
-      object-fit: cover;
-      border-radius: 8px;
-      filter: brightness(0.7);
-    }
+    .thumbs-bg img { width: 280px; height: 158px; object-fit: cover; border-radius: 8px; filter: brightness(0.7); }
     section { padding: 3.5rem 1.5rem; max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
     h2 { font-size: 2.2rem; margin-bottom: 1.5rem; text-align: center; }
     .services {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.5rem;
-      margin-top: 1.5rem;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem; margin-top: 1.5rem;
     }
     .card {
-      background: rgba(26,26,35,0.92);
-      border-radius: 16px;
-      padding: 1.8rem;
-      border: 1px solid #2a2a38;
-      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s, background 0.2s;
-      cursor: pointer;
-      display: block;
-      color: inherit;
-      text-decoration: none;
+      background: rgba(26,26,35,0.92); border-radius: 16px; padding: 1.8rem;
+      border: 1px solid #2a2a38; transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s, background 0.2s;
+      cursor: pointer; display: block; color: inherit; text-decoration: none;
     }
     .card:hover, .card:focus, .card:active {
-      transform: translateY(-4px);
-      border-color: var(--accent);
-      box-shadow: 0 8px 25px rgba(96,165,250,0.25);
-      background: #222230;
-      text-decoration: none;
+      transform: translateY(-4px); border-color: var(--accent);
+      box-shadow: 0 8px 25px rgba(96,165,250,0.25); background: #222230; text-decoration: none;
     }
     .card h3 { font-size: 1.3rem; margin-bottom: 0.5rem; color: var(--accent); }
     .card p { color: var(--muted); margin-bottom: 0.4rem; }
     .card .proof { font-size: 0.9rem; color: #93c5fd; font-weight: 500; }
-    .featured {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.5rem;
-      margin-top: 1.5rem;
-    }
-    .featured-item {
-      background: var(--card);
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid #2a2a38;
-    }
-    .featured-item iframe {
-      width: 100%;
-      aspect-ratio: 16/9;
-      border: none;
-    }
-    .contact {
-      background: rgba(26,26,35,0.92);
-      border-radius: 20px;
-      padding: 2.5rem;
-      text-align: center;
-      margin-top: 1rem;
-    }
-    .contact a.email {
-      display: inline-block;
-      margin-top: 1rem;
-      font-size: 1.3rem;
-      font-weight: 600;
-      color: var(--accent);
-    }
+    .featured { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+    .featured-item { background: var(--card); border-radius: 12px; overflow: hidden; border: 1px solid #2a2a38; }
+    .featured-item iframe { width: 100%; aspect-ratio: 16/9; border: none; }
+    .contact { background: rgba(26,26,35,0.92); border-radius: 20px; padding: 2.5rem; text-align: center; margin-top: 1rem; }
+    .contact a.email { display: inline-block; margin-top: 1rem; font-size: 1.3rem; font-weight: 600; color: var(--accent); }
     .sticky-cta {
-      position: fixed;
-      bottom: 1.5rem;
-      left: 1.5rem;
-      background: var(--accent2);
-      color: white;
-      padding: 0.7rem 1.4rem;
-      border-radius: 999px;
-      font-weight: 600;
-      z-index: 999;
-      box-shadow: 0 4px 15px rgba(59,130,246,0.4);
-      text-decoration: none;
+      position: fixed; bottom: 1.5rem; left: 1.5rem; background: var(--accent2);
+      color: white; padding: 0.7rem 1.4rem; border-radius: 999px; font-weight: 600;
+      z-index: 999; box-shadow: 0 4px 15px rgba(59,130,246,0.4); text-decoration: none;
     }
     .sticky-cta:hover { background: #2563eb; text-decoration: none; }
-    footer {
-      text-align: center;
-      padding: 2rem;
-      color: var(--muted);
-      font-size: 0.9rem;
-      border-top: 1px solid #2a2a38;
-      position: relative;
-      z-index: 1;
-    }
-    /* Editor styles */
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid #2a2a38; position: relative; z-index: 1; }
     .editor-btn {
-      position: fixed; bottom: 1.5rem; right: 1.5rem;
-      background: #374151; color: white; border: none;
-      padding: 0.6rem 1rem; border-radius: 8px;
-      cursor: pointer; font-size: 0.9rem; z-index: 1000; opacity: 0.7;
+      position: fixed; bottom: 1.5rem; right: 1.5rem; background: #374151; color: white;
+      border: none; padding: 0.6rem 1rem; border-radius: 8px; cursor: pointer;
+      font-size: 0.9rem; z-index: 1000; opacity: 0.7;
     }
     .editor-btn:hover { opacity: 1; }
-    .editor-active .editable { outline: 1px dashed #60a5fa; cursor: text; }
-    .editor-active .card { cursor: grab; }
-    .editor-active .card:active { cursor: grabbing; }
-    .editor-active .btn { cursor: text; }
+    .editor-active .editable, .editor-active .btn, .editor-active .card, .editor-active h2 {
+      outline: 1px dashed #60a5fa; position: relative;
+    }
+    .editor-active .movable { cursor: move; }
+    .drag-handle {
+      position: absolute; width: 8px; height: 8px; background: #60a5fa;
+      border: 1px solid white; border-radius: 1px; z-index: 10; display: none;
+    }
+    .editor-active .movable .drag-handle { display: block; }
+    .drag-handle.tl { top: -4px; left: -4px; cursor: nwse-resize; }
+    .drag-handle.tr { top: -4px; right: -4px; cursor: nesw-resize; }
+    .drag-handle.bl { bottom: -4px; left: -4px; cursor: nesw-resize; }
+    .drag-handle.br { bottom: -4px; right: -4px; cursor: nwse-resize; }
+    .align-guide {
+      position: fixed; background: #60a5fa; opacity: 0.6; z-index: 9999; pointer-events: none; display: none;
+    }
+    .align-guide.v { width: 1px; top: 0; bottom: 0; }
+    .align-guide.h { height: 1px; left: 0; right: 0; }
     .edit-input {
       width: 100%; background: #0f0f13; color: var(--text);
       border: 1px solid #60a5fa; padding: 0.25rem; font: inherit; border-radius: 4px;
@@ -235,10 +174,10 @@
 <body>
   <div class="hero-banner">
     <header>
-      <h1 class="editable" data-edit="title">Golightly Animations</h1>
-      <p class="editable" data-edit="tagline">Music + Legos = Awesomeness!!<br>One-man orchestra, stop-motion, and creative projects.</p>
-      <p class="offerings editable" data-edit="offerings">Lego animations • Music videos • Video editing • Piano lessons • The Digital Orchestration Society</p>
-      <div class="button-group">
+      <h1 class="editable movable" data-edit="title">Golightly Animations</h1>
+      <p class="editable movable" data-edit="tagline">Music + Legos = Awesomeness!!<br>One-man orchestra, stop-motion, and creative projects.</p>
+      <p class="offerings editable movable" data-edit="offerings">Lego animations • Music videos • Video editing • Piano lessons • The Digital Orchestration Society</p>
+      <div class="button-group movable" data-edit="button-group">
         <a href="https://www.youtube.com/channel/UCscuyzam9yCNokkKHLNJjZg" class="btn btn-red" data-btn="youtube" target="_blank" rel="noopener">Watch on YouTube</a>
         <a href="https://open.spotify.com/artist/7syO1guXvbX9VdpvEyjSdN" class="btn" data-btn="stream" target="_blank" rel="noopener">Stream my Music</a>
         <a href="#contact" class="btn" data-btn="editing">Video Editing Services</a>
@@ -250,7 +189,6 @@
 
   <div class="scroll-bg">
     <div class="thumbs-bg">
-      <!-- Replace these with your actual YouTube video IDs -->
       <img src="https://img.youtube.com/vi/dQw4w9WgXcQ/mqdefault.jpg" alt="YouTube thumb">
       <img src="https://img.youtube.com/vi/dQw4w9WgXcQ/mqdefault.jpg" alt="YouTube thumb">
       <img src="https://img.youtube.com/vi/dQw4w9WgXcQ/mqdefault.jpg" alt="YouTube thumb">
@@ -260,29 +198,29 @@
     </div>
 
     <section>
-      <h2 class="editable" data-edit="section-title">What I Do</h2>
+      <h2 class="editable movable" data-edit="section-title">What I Do</h2>
       <div class="services" id="services">
-        <a href="lego-animations.html" class="card" data-card="lego">
+        <a href="lego-animations.html" class="card movable" data-card="lego" data-edit="card-lego">
           <h3 class="editable" data-edit="card-lego-title">Lego Animations</h3>
           <p class="editable" data-edit="card-lego-desc">Stop-motion and creative Lego shorts, skits, and music videos.</p>
           <p class="proof editable" data-edit="card-lego-proof">100+ videos created</p>
         </a>
-        <a href="music-videos.html" class="card" data-card="music">
+        <a href="music-videos.html" class="card movable" data-card="music" data-edit="card-music">
           <h3 class="editable" data-edit="card-music-title">Music Videos</h3>
           <p class="editable" data-edit="card-music-desc">Original music videos and one-man orchestra performances.</p>
           <p class="proof editable" data-edit="card-music-proof">Full one-man orchestra productions</p>
         </a>
-        <a href="sheet-music.html" class="card" data-card="sheet">
+        <a href="sheet-music.html" class="card movable" data-card="sheet" data-edit="card-sheet">
           <h3 class="editable" data-edit="card-sheet-title">Sheet Music and Streaming</h3>
           <p class="editable" data-edit="card-sheet-desc">Sheet music, streaming releases, and original compositions.</p>
           <p class="proof editable" data-edit="card-sheet-proof">Available on major platforms</p>
         </a>
-        <a href="https://digital-orchestration-hub.vercel.app/" class="card" data-card="society" target="_blank" rel="noopener">
+        <a href="https://digital-orchestration-hub.vercel.app/" class="card movable" data-card="society" data-edit="card-society" target="_blank" rel="noopener">
           <h3 class="editable" data-edit="card-society-title">The Digital Orchestration Society</h3>
           <p class="editable" data-edit="card-society-desc">Request access to the community and exclusive content.</p>
           <p class="proof editable" data-edit="card-society-proof">Join the remote orchestra</p>
         </a>
-        <a href="shorts.html" class="card" data-card="shorts">
+        <a href="shorts.html" class="card movable" data-card="shorts" data-edit="card-shorts">
           <h3 class="editable" data-edit="card-shorts-title">Shorts</h3>
           <p class="editable" data-edit="card-shorts-desc">Quick clips, sketches, and short-form content.</p>
           <p class="proof editable" data-edit="card-shorts-proof">Daily-style creative clips</p>
@@ -291,21 +229,17 @@
     </section>
 
     <section>
-      <h2 class="editable" data-edit="featured-title">Featured Work</h2>
+      <h2 class="editable movable" data-edit="featured-title">Featured Work</h2>
       <div class="featured">
-        <div class="featured-item">
-          <iframe src="https://www.youtube.com/embed/videoseries?list=UU" title="YouTube featured" allowfullscreen></iframe>
-        </div>
-        <div class="featured-item">
-          <iframe src="https://www.youtube.com/embed/videoseries?list=UU" title="YouTube featured 2" allowfullscreen></iframe>
-        </div>
+        <div class="featured-item"><iframe src="https://www.youtube.com/embed/videoseries?list=UU" title="YouTube featured" allowfullscreen></iframe></div>
+        <div class="featured-item"><iframe src="https://www.youtube.com/embed/videoseries?list=UU" title="YouTube featured 2" allowfullscreen></iframe></div>
       </div>
-      <p style="text-align:center; margin-top:1.5rem; color:var(--muted);" class="editable" data-edit="featured-note">More videos on my YouTube channel</p>
+      <p style="text-align:center; margin-top:1.5rem; color:var(--muted);" class="editable movable" data-edit="featured-note">More videos on my YouTube channel</p>
     </section>
 
     <section id="contact">
-      <h2 class="editable" data-edit="contact-title">Get in Touch</h2>
-      <div class="contact">
+      <h2 class="editable movable" data-edit="contact-title">Get in Touch</h2>
+      <div class="contact movable" data-edit="contact-box">
         <p class="editable" data-edit="contact-text">Interested in a service, collaboration, piano lessons, video editing, or access to The Digital Orchestration Society? Email me:</p>
         <a href="mailto:GolightlyAnimations@gmail.com" class="email editable" data-edit="email">GolightlyAnimations@gmail.com</a>
         <p class="editable" data-edit="reply-note" style="margin-top: 1.5rem; color: var(--muted);">I typically reply within a few days.</p>
@@ -352,11 +286,15 @@
     <button type="button" id="applyStyle">Apply</button>
   </div>
 
+  <div id="guideV" class="align-guide v"></div>
+  <div id="guideH" class="align-guide h"></div>
+
   <script>
     const PASSWORD = 'golightly';
     let isEditor = false;
     const STORAGE_KEY = 'golightly_edits';
     let currentStyleTarget = null;
+    const GRID = 10;
 
     function loadEdits() {
       const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
@@ -400,6 +338,16 @@
           }
         });
       }
+      if (data.positions) {
+        Object.entries(data.positions).forEach(([key, pos]) => {
+          const el = document.querySelector(`[data-edit="${key}"]`);
+          if (el && pos.x !== undefined) {
+            el.style.transform = `translate(${pos.x}px, ${pos.y}px)`;
+            el.dataset.tx = pos.x;
+            el.dataset.ty = pos.y;
+          }
+        });
+      }
     }
 
     function saveEdits() {
@@ -423,19 +371,32 @@
         if (el.style.fontFamily) style.fontFamily = el.style.fontFamily;
         if (Object.keys(style).length) styles[key] = style;
       });
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ texts, order, buttonColors, styles }));
+      const positions = {};
+      document.querySelectorAll('.movable').forEach(el => {
+        const key = el.dataset.edit;
+        if (key && (el.dataset.tx || el.dataset.ty)) {
+          positions[key] = { x: parseFloat(el.dataset.tx || 0), y: parseFloat(el.dataset.ty || 0) };
+        }
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ texts, order, buttonColors, styles, positions }));
+    }
+
+    function addHandles(el) {
+      if (el.querySelector('.drag-handle')) return;
+      ['tl','tr','bl','br'].forEach(pos => {
+        const h = document.createElement('div');
+        h.className = 'drag-handle ' + pos;
+        el.appendChild(h);
+      });
     }
 
     function enterEditor() {
       isEditor = true;
       document.body.classList.add('editor-active');
       document.getElementById('editorBtn').textContent = 'Exit Editor';
-      document.querySelectorAll('.card').forEach(card => {
-        card.draggable = true;
-        card.addEventListener('dragstart', handleDragStart);
-        card.addEventListener('dragover', handleDragOver);
-        card.addEventListener('drop', handleDrop);
-        card.addEventListener('dragend', handleDragEnd);
+      document.querySelectorAll('.movable').forEach(el => {
+        addHandles(el);
+        el.addEventListener('mousedown', startDrag);
       });
       document.querySelectorAll('.editable, .btn').forEach(el => {
         el.addEventListener('click', startEdit);
@@ -452,10 +413,56 @@
       isEditor = false;
       document.body.classList.remove('editor-active');
       document.getElementById('editorBtn').textContent = 'Editor';
-      document.querySelectorAll('.card').forEach(card => {
-        card.draggable = false;
-      });
       hideStyleMenu();
+      document.querySelectorAll('.align-guide').forEach(g => g.style.display = 'none');
+    }
+
+    let dragging = null, startX, startY, origX, origY;
+    function startDrag(e) {
+      if (!isEditor || e.target.classList.contains('drag-handle')) return;
+      if (e.target.tagName === 'INPUT' || e.target.closest('input')) return;
+      e.preventDefault();
+      dragging = e.currentTarget;
+      startX = e.clientX;
+      startY = e.clientY;
+      origX = parseFloat(dragging.dataset.tx || 0);
+      origY = parseFloat(dragging.dataset.ty || 0);
+      document.addEventListener('mousemove', onDrag);
+      document.addEventListener('mouseup', stopDrag);
+    }
+
+    function onDrag(e) {
+      if (!dragging) return;
+      let dx = e.clientX - startX;
+      let dy = e.clientY - startY;
+      let nx = Math.round((origX + dx) / GRID) * GRID;
+      let ny = Math.round((origY + dy) / GRID) * GRID;
+      dragging.style.transform = `translate(${nx}px, ${ny}px)`;
+      dragging.dataset.tx = nx;
+      dragging.dataset.ty = ny;
+
+      // Alignment guides
+      const rect = dragging.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const winCx = window.innerWidth / 2;
+      const winCy = window.innerHeight / 2;
+      const guideV = document.getElementById('guideV');
+      const guideH = document.getElementById('guideH');
+      guideV.style.display = Math.abs(cx - winCx) < 8 ? 'block' : 'none';
+      if (guideV.style.display === 'block') guideV.style.left = winCx + 'px';
+      guideH.style.display = Math.abs(cy - winCy) < 8 ? 'block' : 'none';
+      if (guideH.style.display === 'block') guideH.style.top = winCy + 'px';
+    }
+
+    function stopDrag() {
+      if (dragging) {
+        saveEdits();
+        dragging = null;
+        document.querySelectorAll('.align-guide').forEach(g => g.style.display = 'none');
+      }
+      document.removeEventListener('mousemove', onDrag);
+      document.removeEventListener('mouseup', stopDrag);
     }
 
     function startEdit(e) {
